@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Product Import API
+  version: 1.0.0
+  description: Slim + Doctrine catalog with async xlsx import.
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /api/auth/login:
+    post:
+      summary: JWT login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "200":
+          description: Token
+  /api/products:
+    get:
+      summary: Paginated product list
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+        - in: query
+          name: name
+          schema: { type: string }
+        - in: query
+          name: priceMin
+          schema: { type: number }
+        - in: query
+          name: priceMax
+          schema: { type: number }
+      responses:
+        "200":
+          description: Page
+    post:
+      summary: Create product
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [externalCode, name, price]
+              properties:
+                externalCode: { type: string }
+                name: { type: string }
+                description: { type: string }
+                price: { type: number }
+                discount: { type: number }
+      responses:
+        "201":
+          description: Created
+  /api/products/{id}:
+    get:
+      summary: Product card
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Product
+    put:
+      summary: Update product
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Delete product
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+  /api/import:
+    post:
+      summary: Upload xlsx (async)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "202":
+          description: Queued
+        "429":
+          description: Rate limited
+  /api/import/{id}:
+    get:
+      summary: Import job status
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Job
+  /api/import/latest:
+    get:
+      summary: Last import job
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Job or null
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

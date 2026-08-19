@@ -1,0 +1,14 @@
+parameters:
+  level: 5
+  paths:
+    - src
+  tmpDir: var/phpstan
+  parallel:
+    maximumNumberOfProcesses: 1
+  ignoreErrors:
+    -
+      identifier: property.unusedType
+      path: src/Entity
+    -
+      identifier: property.onlyWritten
+      path: src/Entity

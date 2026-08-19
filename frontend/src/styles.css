@@ -1,0 +1,7 @@
+html, body { height: 100%; margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background: #f4f6fb; }
+.page { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.toolbar-spacer { flex: 1 1 auto; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.product-thumb { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; background: #eceff5; }
+.attr-table { width: 100%; }
+.job-errors { margin-top: 12px; }
